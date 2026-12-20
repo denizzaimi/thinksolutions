@@ -60,6 +60,10 @@ export function CaseStudyPage({ projectSlug, language, onLanguageChange }: CaseS
     return <SuperstoreCaseStudy project={project} language={language} onLanguageChange={onLanguageChange} />;
   }
 
+  if (project.slug === "ski-rent-forest") {
+    return <SkiRentForestCaseStudy project={project} language={language} onLanguageChange={onLanguageChange} />;
+  }
+
   return (
     <>
       <Navbar
@@ -181,6 +185,121 @@ export function CaseStudyPage({ projectSlug, language, onLanguageChange }: CaseS
                 static catalogue; it becomes a growing travel discovery loop built specifically around Albania.
               </p>
             </div>
+          </div>
+        </section>
+
+        <nav className="case-study-footer" aria-label="Case study navigation">
+          <a href="/our-work" className="case-study-nav case-study-nav--back">
+            <ArrowLeft size={18} aria-hidden="true" />
+            Back to Our Work
+          </a>
+        </nav>
+      </main>
+
+      <Footer copy={copy} />
+    </>
+  );
+}
+
+type SkiRentForestCaseStudyProps = {
+  project: Project;
+  language: Language;
+  onLanguageChange: (language: Language) => void;
+};
+
+function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRentForestCaseStudyProps) {
+  const copy = translations[language];
+
+  return (
+    <>
+      <Navbar
+        language={language}
+        onLanguageChange={onLanguageChange}
+        copy={{
+          nav: copy.nav,
+          common: {
+            language: copy.common.language,
+            menu: copy.common.menu,
+            closeMenu: copy.common.closeMenu,
+          },
+        }}
+      />
+
+      <main className="case-study-page">
+        <header className="case-study-hero">
+          <div className="case-study-hero__inner">
+            <div className="case-study-hero__header-row">
+              <a href="/our-work" className="case-study-back-link">
+                <ArrowLeft size={18} aria-hidden="true" />
+                Back to Our Work
+              </a>
+            </div>
+
+            <div className="case-study-hero__content">
+              <div className="case-study-hero__intro">
+                <p className="case-study-eyebrow">{project.category}</p>
+                <h1>{project.name}</h1>
+                <p className="case-study-subtitle">{project.tagline}</p>
+                <p className="case-study-description">
+                  A responsive website for a ski-rental business on Popova Šapka, Tetovo. It brings equipment,
+                  daily rental prices, private instruction, and location details into one easy-to-use experience.
+                </p>
+              </div>
+
+              <div className="case-study-hero__visual">
+                <img src={project.heroImage} alt="Ski Rent Forest skier illustration" />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section className="case-study-section case-study-section--intro">
+          <div className="case-study-section__inner case-study-section__inner--narrow">
+            <p className="section-kicker">The website</p>
+            <h2>From equipment browse to a visit at the shop.</h2>
+            <p>
+              Ski Rent Forest needed a practical web presence that visitors could understand quickly. The site
+              presents the available equipment, a clear daily bundle, private lesson options, opening hours, and
+              direct contact details without adding unnecessary steps.
+            </p>
+            <p>
+              The experience is designed for tourists and local skiers alike, with English, Macedonian, and Albanian
+              language options and a responsive layout for mobile and desktop visitors.
+            </p>
+
+            <div className="case-study-about">
+              <div><span>Location</span><strong>Popova Šapka, Tetovo</strong></div>
+              <div><span>Equipment bundle</span><strong>€10 / day</strong></div>
+              <div><span>Private lesson</span><strong>€25 / hour</strong></div>
+              <div><span>Languages</span><strong>EN · MK · SQ</strong></div>
+            </div>
+
+            <div className="case-study-links">
+              <a
+                className="case-study-button case-study-button--primary"
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit live website
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="case-study-section">
+          <div className="case-study-section__inner case-study-section__inner--narrow">
+            <p className="section-kicker">What we built</p>
+            <h2>Simple information, available in every language.</h2>
+            <p>
+              The equipment catalogue uses the same product data for the shop and homepage, with daily prices for skis,
+              boots, poles, goggles, gloves, helmets, pants, and jackets. The daily ski bundle is highlighted at
+              €10, while individual lesson rates are shown separately.
+            </p>
+            <p>
+              The interface also includes private-instructor information, a clear call-or-visit reservation flow,
+              opening hours from 07:00 to 15:00, a phone link, and a map search for the shop.
+            </p>
           </div>
         </section>
 

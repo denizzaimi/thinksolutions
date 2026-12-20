@@ -16,6 +16,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "ski-rent-forest",
+    slug: "ski-rent-forest",
+    name: "Ski Rent Forest",
+    category: "Web Development",
+    description: "A multilingual website for ski rentals and private lessons in Popova Šapka.",
+    tagline: "A clear digital storefront for equipment rentals and ski lessons.",
+    servicesProvided: ["Website Design", "Frontend Development", "API Integration", "Responsive Development"],
+    technologies: ["HTML", "CSS", "JavaScript", "REST APIs", "Multilingual UI"],
+    thumbnail: "/ski-rent-forest-logo.png",
+    heroImage: "/ski-rent-forest-skier.png",
+    images: ["/ski-rent-forest-skier.png", "/ski-rent-forest-logo.png"],
+    url: "https://skirentforest.com",
+  },
+  {
     id: "drite-guide",
     slug: "drite-guide",
     name: "Dritë Guide",

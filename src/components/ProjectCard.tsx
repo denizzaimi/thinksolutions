@@ -11,6 +11,7 @@ type ProjectCardProps = {
 export function ProjectCard({ project, viewProjectLabel }: ProjectCardProps) {
   const reducedMotion = useReducedMotion();
   const isSocialMediaProject = project.slug === "social-media-management";
+  const isSkiRentForestProject = project.slug === "ski-rent-forest";
 
   return (
     <motion.a
@@ -21,7 +22,13 @@ export function ProjectCard({ project, viewProjectLabel }: ProjectCardProps) {
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.45 }}
     >
-      <div className={isSocialMediaProject ? "project-card__media project-card__media--social" : "project-card__media"}>
+      <div className={
+        isSocialMediaProject
+          ? "project-card__media project-card__media--social"
+          : isSkiRentForestProject
+            ? "project-card__media project-card__media--ski-rent-forest"
+            : "project-card__media"
+      }>
         {isSocialMediaProject && project.images ? (
           <div className="project-card__social-grid" aria-label="Managed social media accounts">
             {project.images.map((image, index) => (
