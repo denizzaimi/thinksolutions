@@ -1,5 +1,5 @@
 import type { Language } from "./translations";
-import { otherWorkTranslations } from "./workTranslationsOther";
+import { createOtherWorkTranslations } from "./workTranslationsOther";
 
 export type WorkProjectCopy = {
   name: string;
@@ -194,5 +194,5 @@ const englishWorkTranslations: CaseStudyCopy = {
 
 export const workTranslations: Record<Language, CaseStudyCopy> = {
   en: englishWorkTranslations,
-  ...otherWorkTranslations,
+  ...createOtherWorkTranslations(englishWorkTranslations),
 };
