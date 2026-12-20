@@ -42,7 +42,7 @@ export function ProjectCard({ project, viewProjectLabel }: ProjectCardProps) {
               project.slug === "superstore-sales-dashboard"
                 ? "Superstore Dataset cover with sample order data in the background"
                 : project.slug === "ski-rent-forest"
-                  ? "Ski Rent Forest skier illustration"
+                  ? "Ski Rent Forest website hero"
                   : `${project.name} logo`
             }
           />

@@ -247,7 +247,7 @@ function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRent
               </div>
 
               <div className="case-study-hero__visual">
-                <img src={project.heroImage} alt="Ski Rent Forest skier illustration" />
+                <img src={project.heroImage} alt="Ski Rent Forest website hero" />
               </div>
             </div>
           </div>
@@ -267,12 +267,12 @@ function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRent
               language options and a responsive layout for mobile and desktop visitors.
             </p>
 
-            <div className="case-study-about">
-              <div><span>Location</span><strong>Popova Šapka, Tetovo</strong></div>
-              <div><span>Equipment bundle</span><strong>€10 / day</strong></div>
-              <div><span>Private lesson</span><strong>€25 / hour</strong></div>
-              <div><span>Languages</span><strong>EN · MK · SQ</strong></div>
-            </div>
+            <figure className="ski-rent-forest-rental-section">
+              <img
+                src="/ski-rent-forest-rental-section.png"
+                alt="Ski Rent Forest equipment rental prices and daily ski bundle"
+              />
+            </figure>
 
             <div className="case-study-links">
               <a

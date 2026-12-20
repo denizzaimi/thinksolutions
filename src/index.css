@@ -1462,9 +1462,8 @@ img {
 
 .project-card__media--ski-rent-forest img {
   object-fit: contain;
-  padding: 18px;
-  mix-blend-mode: multiply;
-  filter: contrast(1.06) saturate(1.12);
+  padding: 0;
+  filter: none;
 }
 
 .project-card__social-grid {
@@ -1555,15 +1554,35 @@ img {
 }
 
 .ski-rent-forest-case-study .case-study-hero__visual {
+  width: min(100%, 620px);
+  aspect-ratio: 16 / 9;
   background: #0a74c8;
   border-color: rgba(255, 255, 255, 0.32);
   box-shadow: 0 24px 60px rgba(2, 48, 96, 0.28);
 }
 
 .ski-rent-forest-case-study .case-study-hero__visual img {
-  padding: 18px;
-  mix-blend-mode: multiply;
-  filter: contrast(1.06) saturate(1.12);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+.ski-rent-forest-rental-section {
+  margin: 34px 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(8, 90, 167, 0.12);
+  border-radius: 18px;
+  background: #eefaff;
+  box-shadow: 0 18px 44px rgba(6, 71, 130, 0.12);
+}
+
+.ski-rent-forest-rental-section img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .case-study-hero {
