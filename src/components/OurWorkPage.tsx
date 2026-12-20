@@ -44,6 +44,7 @@ export function OurWorkPage({ language, onLanguageChange }: OurWorkPageProps) {
                   key={project.id}
                   project={project}
                   viewProjectLabel={copy.ourWork.viewProject}
+                  language={language}
                 />
               ))}
             </div>

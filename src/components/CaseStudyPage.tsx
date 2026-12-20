@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Language } from "../data/translations";
 import { translations } from "../data/translations";
 import { projects, type Project } from "../data/Work";
+import { workTranslations } from "../data/workTranslations";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 
@@ -48,6 +49,7 @@ type CaseStudyPageProps = {
 
 export function CaseStudyPage({ projectSlug, language, onLanguageChange }: CaseStudyPageProps) {
   const copy = translations[language];
+  const workCopy = workTranslations[language];
   const project = projects.find((item) => item.slug === projectSlug);
 
   if (!project) return null;
@@ -85,25 +87,21 @@ export function CaseStudyPage({ projectSlug, language, onLanguageChange }: CaseS
             <div className="case-study-hero__header-row">
               <a href="/our-work" className="case-study-back-link">
                 <ArrowLeft size={18} aria-hidden="true" />
-                Back to Our Work
+                {workCopy.backToWork}
               </a>
             </div>
 
             <div className="case-study-hero__content">
               <div className="case-study-hero__intro">
-                <h1>{project.name}</h1>
-                <p className="case-study-subtitle">{project.tagline}</p>
-                <p className="case-study-description">
-                  Dritë Guide is a modern travel app built to help people discover Albania beyond the obvious tourist spots.
-                </p>
-                <p className="case-study-description">
-                  It brings beaches, restaurants, cafés, hotels, bars, cultural sites, hidden gems, and other local places
-                  into one experience for discovery, trip planning, and recommendations.
-                </p>
+                <h1>{workCopy.projects[project.slug].name}</h1>
+                <p className="case-study-subtitle">{workCopy.projects[project.slug].tagline}</p>
+                {workCopy.drite.description.map((text) => (
+                  <p className="case-study-description" key={text}>{text}</p>
+                ))}
               </div>
 
               <div className="case-study-hero__visual">
-                <img src={project.heroImage ?? DRITE_GUIDE_IMAGES.home} alt="Drite Guide home screen" />
+                <img src={project.heroImage ?? DRITE_GUIDE_IMAGES.home} alt={workCopy.drite.imageAlts[0]} />
               </div>
             </div>
           </div>
@@ -111,87 +109,54 @@ export function CaseStudyPage({ projectSlug, language, onLanguageChange }: CaseS
 
         <section className="case-study-section case-study-section--intro">
           <div className="case-study-section__inner case-study-overview">
-            <p>
-              Planning a trip to Albania can mean bouncing between Google Maps, Instagram, TikTok, travel blogs, and messages
-              from friends. The useful information is there, but it is scattered across too many places to become a simple
-              plan.
-            </p>
-            <p>
-              Dritë Guide gathers that discovery into one focused experience. Choose a city or category, find places that
-              interest you, save them, and return to those choices when it is time to shape the trip.
-            </p>
-            <p>
-              The product is not simply a directory of locations. It is a digital companion for experiencing Albania, built
-              around local context, practical planning, and the small discoveries that make a journey personal.
-            </p>
+            {workCopy.drite.overview.map((text) => <p key={text}>{text}</p>)}
           </div>
         </section>
 
         <section className="case-study-story">
           <div className="case-study-story__row">
             <div className="case-study-story__copy">
-              <p className="section-kicker">Discover</p>
-              <h2>Start with the places that make a trip memorable.</h2>
-              <p>
-                The Explore view gives people a direct way into Albania's cities, coastal towns, cafés, hotels, beaches, and
-                lesser-known stops. It replaces an open-ended search with a structured path through the places worth knowing.
-              </p>
-              <p>
-                Familiar categories keep the interface quick to scan, while the destination cards make each choice feel visual
-                and specific before users commit to a route. The goal is to surface the Albania visitors might otherwise miss.
-              </p>
+              <p className="section-kicker">{workCopy.drite.discoverKicker}</p>
+              <h2>{workCopy.drite.discoverTitle}</h2>
+              {workCopy.drite.discover.map((text) => <p key={text}>{text}</p>)}
             </div>
             <div className="case-study-story__media">
-              <img src={DRITE_GUIDE_IMAGES.explore} alt="Drite Guide explore screen" />
+              <img src={DRITE_GUIDE_IMAGES.explore} alt={workCopy.drite.imageAlts[1]} />
             </div>
           </div>
 
           <div className="case-study-story__row case-study-story__row--reverse">
             <div className="case-study-story__copy">
-              <p className="section-kicker">Navigate</p>
-              <h2>See the wider journey without losing the detail.</h2>
-              <p>
-                The map gives travellers a clearer sense of how places relate to one another across the country. Markers turn
-                browsing into spatial planning, helping users notice nearby stops and build a more considered route.
-              </p>
-              <p>
-                When a place feels right, it can be saved for later. That simple action turns inspiration into a personal
-                shortlist instead of another screenshot or lost social post.
-              </p>
+              <p className="section-kicker">{workCopy.drite.navigateKicker}</p>
+              <h2>{workCopy.drite.navigateTitle}</h2>
+              {workCopy.drite.navigate.map((text) => <p key={text}>{text}</p>)}
             </div>
             <div className="case-study-story__media">
-              <img src={DRITE_GUIDE_IMAGES.map} alt="Drite Guide interactive map" />
+              <img src={DRITE_GUIDE_IMAGES.map} alt={workCopy.drite.imageAlts[2]} />
             </div>
           </div>
 
           <div className="case-study-story__collage">
             <div className="case-study-story__device-pair">
               <div className="case-study-story__media case-study-story__media--small">
-                <img src={DRITE_GUIDE_IMAGES.saved} alt="Drite Guide saved places" />
+                <img src={DRITE_GUIDE_IMAGES.saved} alt={workCopy.drite.imageAlts[3]} />
               </div>
               <div className="case-study-story__media case-study-story__media--small">
-                <img src={DRITE_GUIDE_IMAGES.account} alt="Drite Guide account screen" />
+                <img src={DRITE_GUIDE_IMAGES.account} alt={workCopy.drite.imageAlts[4]} />
               </div>
             </div>
             <div className="case-study-story__copy case-study-story__copy--stacked">
-              <p className="section-kicker">Return</p>
-              <h2>Keep useful places close, even after the first search.</h2>
-              <p>
-                Saving places lets a casual browse become a shortlist. Account tools support people who want to carry that list
-                across devices, follow other travellers, and discover recommendations through the community.
-              </p>
-              <p>
-                The long-term rhythm is simple: discover, save, plan, explore, and share. That makes Dritë Guide more than a
-                static catalogue; it becomes a growing travel discovery loop built specifically around Albania.
-              </p>
+              <p className="section-kicker">{workCopy.drite.returnKicker}</p>
+              <h2>{workCopy.drite.returnTitle}</h2>
+              {workCopy.drite.returnCopy.map((text) => <p key={text}>{text}</p>)}
             </div>
           </div>
         </section>
 
-        <nav className="case-study-footer" aria-label="Case study navigation">
+        <nav className="case-study-footer" aria-label={workCopy.navAria}>
           <a href="/our-work" className="case-study-nav case-study-nav--back">
             <ArrowLeft size={18} aria-hidden="true" />
-            Back to Our Work
+            {workCopy.backToWork}
           </a>
         </nav>
       </main>
@@ -209,6 +174,8 @@ type SkiRentForestCaseStudyProps = {
 
 function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRentForestCaseStudyProps) {
   const copy = translations[language];
+  const workCopy = workTranslations[language];
+  const projectCopy = workCopy.projects[project.slug];
 
   return (
     <>
@@ -231,23 +198,20 @@ function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRent
             <div className="case-study-hero__header-row">
               <a href="/our-work" className="case-study-back-link">
                 <ArrowLeft size={18} aria-hidden="true" />
-                Back to Our Work
+                {workCopy.backToWork}
               </a>
             </div>
 
             <div className="case-study-hero__content">
               <div className="case-study-hero__intro">
-                <p className="case-study-eyebrow">{project.category}</p>
-                <h1>{project.name}</h1>
-                <p className="case-study-subtitle">{project.tagline}</p>
-                <p className="case-study-description">
-                  A responsive website for a ski-rental business on Popova Šapka, Tetovo. It brings equipment,
-                  daily rental prices, private instruction, and location details into one easy-to-use experience.
-                </p>
+                <p className="case-study-eyebrow">{projectCopy.category}</p>
+                <h1>{projectCopy.name}</h1>
+                <p className="case-study-subtitle">{projectCopy.tagline}</p>
+                <p className="case-study-description">{workCopy.ski.intro}</p>
               </div>
 
               <div className="case-study-hero__visual">
-                <img src={project.heroImage} alt="Ski Rent Forest website hero" />
+                <img src={project.heroImage} alt={workCopy.ski.heroAlt} />
               </div>
             </div>
           </div>
@@ -255,22 +219,14 @@ function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRent
 
         <section className="case-study-section case-study-section--intro">
           <div className="case-study-section__inner case-study-section__inner--narrow">
-            <p className="section-kicker">The website</p>
-            <h2>From equipment browse to a visit at the shop.</h2>
-            <p>
-              Ski Rent Forest needed a practical web presence that visitors could understand quickly. The site
-              presents the available equipment, a clear daily bundle, private lesson options, opening hours, and
-              direct contact details without adding unnecessary steps.
-            </p>
-            <p>
-              The experience is designed for tourists and local skiers alike, with English, Macedonian, and Albanian
-              language options and a responsive layout for mobile and desktop visitors.
-            </p>
+            <p className="section-kicker">{workCopy.ski.websiteKicker}</p>
+            <h2>{workCopy.ski.websiteTitle}</h2>
+            {workCopy.ski.website.map((text) => <p key={text}>{text}</p>)}
 
             <figure className="ski-rent-forest-rental-section">
               <img
                 src="/ski-rent-forest-rental-section.png"
-                alt="Ski Rent Forest equipment rental prices and daily ski bundle"
+                alt={workCopy.ski.rentalAlt}
               />
             </figure>
 
@@ -281,7 +237,7 @@ function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRent
                 target="_blank"
                 rel="noreferrer"
               >
-                Visit live website
+                {workCopy.visitWebsite}
               </a>
             </div>
           </div>
@@ -289,24 +245,16 @@ function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRent
 
         <section className="case-study-section">
           <div className="case-study-section__inner case-study-section__inner--narrow">
-            <p className="section-kicker">What we built</p>
-            <h2>Simple information, available in every language.</h2>
-            <p>
-              The equipment catalogue uses the same product data for the shop and homepage, with daily prices for skis,
-              boots, poles, goggles, gloves, helmets, pants, and jackets. The daily ski bundle is highlighted at
-              €10, while individual lesson rates are shown separately.
-            </p>
-            <p>
-              The interface also includes private-instructor information, a clear call-or-visit reservation flow,
-              opening hours from 07:00 to 15:00, a phone link, and a map search for the shop.
-            </p>
+            <p className="section-kicker">{workCopy.ski.builtKicker}</p>
+            <h2>{workCopy.ski.builtTitle}</h2>
+            {workCopy.ski.built.map((text) => <p key={text}>{text}</p>)}
           </div>
         </section>
 
-        <nav className="case-study-footer" aria-label="Case study navigation">
+        <nav className="case-study-footer" aria-label={workCopy.navAria}>
           <a href="/our-work" className="case-study-nav case-study-nav--back">
             <ArrowLeft size={18} aria-hidden="true" />
-            Back to Our Work
+            {workCopy.backToWork}
           </a>
         </nav>
       </main>
@@ -342,6 +290,8 @@ type SuperstoreCaseStudyProps = {
 
 function SuperstoreCaseStudy({ project, language, onLanguageChange }: SuperstoreCaseStudyProps) {
   const copy = translations[language];
+  const workCopy = workTranslations[language];
+  const projectCopy = workCopy.projects[project.slug];
 
   return (
     <>
@@ -362,79 +312,59 @@ function SuperstoreCaseStudy({ project, language, onLanguageChange }: Superstore
         <header className="superstore-case-study__hero">
           <a href="/our-work" className="case-study-back-link">
             <ArrowLeft size={18} aria-hidden="true" />
-            Back to Our Work
+            {workCopy.backToWork}
           </a>
-          <p className="section-kicker">{project.category}</p>
-          <h1>{project.name}</h1>
-          <p className="superstore-case-study__tagline">{project.tagline}</p>
-          <p className="superstore-case-study__intro">
-            This Power BI report turns the Superstore order dataset into an interactive overview of sales and profitability.
-            Region, state, and category slicers and a customer-name search make it possible to move from the full picture to
-            individual customer records.
-          </p>
+          <p className="section-kicker">{projectCopy.category}</p>
+          <h1>{projectCopy.name}</h1>
+          <p className="superstore-case-study__tagline">{projectCopy.tagline}</p>
+          <p className="superstore-case-study__intro">{workCopy.superstore.intro}</p>
         </header>
 
         <section className="superstore-case-study__overview">
           <div>
-            <p className="section-kicker">Dashboard overview</p>
-            <h2>See performance by state, then explore the records behind it.</h2>
+            <p className="section-kicker">{workCopy.superstore.overviewKicker}</p>
+            <h2>{workCopy.superstore.overviewTitle}</h2>
           </div>
-          <div className="superstore-case-study__metrics" aria-label="Dashboard summary metrics">
-            <div><span>Total profit</span><strong>$286.40K</strong></div>
-            <div><span>Total sales</span><strong>$2.30M</strong></div>
-            <div><span>Discount</span><strong>1.6K</strong></div>
+          <div className="superstore-case-study__metrics" aria-label={workCopy.superstore.metricsAria}>
+            <div><span>{workCopy.superstore.metricLabels[0]}</span><strong>$286.40K</strong></div>
+            <div><span>{workCopy.superstore.metricLabels[1]}</span><strong>$2.30M</strong></div>
+            <div><span>{workCopy.superstore.metricLabels[2]}</span><strong>1.6K</strong></div>
           </div>
-          <p>
-            In the unfiltered view, California and New York lead the profit chart at about $76.4K and $74.0K. The table
-            lists customer IDs, names, and cities, while the map plots customer locations. Together, these views provide
-            both a high-level comparison and a way to inspect individual entries.
-          </p>
+          <p>{workCopy.superstore.overview}</p>
         </section>
 
-        <section className="superstore-case-study__gallery" aria-label="Superstore dashboard screenshots">
-          {SUPERSTORE_GALLERY.map((item) => (
+        <section className="superstore-case-study__gallery" aria-label={workCopy.superstore.galleryAria}>
+          {SUPERSTORE_GALLERY.map((item, index) => (
             <figure key={item.image}>
-              <img src={item.image} alt={item.alt} />
-              <figcaption>{item.caption}</figcaption>
+              <img src={item.image} alt={workCopy.superstore.gallery[index].alt} />
+              <figcaption>{workCopy.superstore.gallery[index].caption}</figcaption>
             </figure>
           ))}
         </section>
 
         <section className="superstore-case-study__details">
           <article>
-            <p className="section-kicker">Interactive filters</p>
-            <h2>Compare regions, states, categories, and customers.</h2>
-            <p>
-              The report includes Region, State, and Category slicers, plus a Customer_Name search. The open state filter
-              shows sales totals beside state names, making it easy to choose a location and see the rest of the report
-              respond to that selection.
-            </p>
+            <p className="section-kicker">{workCopy.superstore.filtersKicker}</p>
+            <h2>{workCopy.superstore.filtersTitle}</h2>
+            <p>{workCopy.superstore.filters}</p>
           </article>
           <article>
-            <p className="section-kicker">Customer-level view</p>
-            <h2>Follow one customer through the report.</h2>
-            <p>
-              With John Murray selected, the dashboard shows $7.63K in sales, $1.57K in profit, and 2.4 in discounts. Its
-              profit chart includes both positive and negative state results—for example, $1,228.18 in New York and losses
-              in Texas and Ohio—alongside 13 matching records and their map locations.
-            </p>
+            <p className="section-kicker">{workCopy.superstore.customerKicker}</p>
+            <h2>{workCopy.superstore.customerTitle}</h2>
+            <p>{workCopy.superstore.customer}</p>
           </article>
         </section>
 
         <section className="superstore-case-study__source">
-          <p className="section-kicker">Source data</p>
-          <h2>Bring us the data you have. We’ll help make sense of it.</h2>
-          <p>
-            Even when data is messy or spread across different files, we can organize it and turn it into clear, useful
-            insights. For this project, we shaped an existing Superstore dataset—with order, customer, location, and product
-            details—into an interactive Power BI report.
-          </p>
+          <p className="section-kicker">{workCopy.superstore.sourceKicker}</p>
+          <h2>{workCopy.superstore.sourceTitle}</h2>
+          <p>{workCopy.superstore.source}</p>
         </section>
 
-        <nav className="case-study-footer" aria-label="Case study navigation">
+        <nav className="case-study-footer" aria-label={workCopy.navAria}>
           <a href="/our-work" className="case-study-nav case-study-nav--back">
             <ArrowLeft size={18} aria-hidden="true" />
-            Back to Our Work
+            {workCopy.backToWork}
           </a>
         </nav>
       </main>
@@ -452,6 +382,8 @@ type SocialMediaCaseStudyProps = {
 
 function SocialMediaCaseStudy({ project, language, onLanguageChange }: SocialMediaCaseStudyProps) {
   const copy = translations[language];
+  const workCopy = workTranslations[language];
+  const projectCopy = workCopy.projects[project.slug];
 
   return (
     <>
@@ -473,28 +405,23 @@ function SocialMediaCaseStudy({ project, language, onLanguageChange }: SocialMed
           <div className="case-study-hero__header-row">
             <a href="/our-work" className="case-study-back-link">
               <ArrowLeft size={18} aria-hidden="true" />
-              Back to Our Work
+              {workCopy.backToWork}
             </a>
           </div>
 
           <div className="social-case-study__hero-grid">
             <div>
-              <h1>{project.name}</h1>
-              <p className="social-case-study__tagline">{project.tagline}</p>
-              <p className="social-case-study__description">
-                We manage niche social communities with a tailored content direction for each audience, from performance cars
-                and motorcycles to Albanian travel and football culture.
-              </p>
-              <p className="social-case-study__description">
-                The work focuses on a consistent point of view, relevant publishing, and content that gives every page its own
-                voice while keeping the audience engaged.
-              </p>
+              <h1>{projectCopy.name}</h1>
+              <p className="social-case-study__tagline">{projectCopy.tagline}</p>
+              {workCopy.social.descriptions.map((text) => (
+                <p className="social-case-study__description" key={text}>{text}</p>
+              ))}
             </div>
 
-            <div className="social-case-study__gallery" aria-label="Managed social media accounts">
+            <div className="social-case-study__gallery" aria-label={workCopy.social.galleryAria}>
               {SOCIAL_MEDIA_ACCOUNTS.map((account) => (
                 <figure key={account.handle}>
-                  <img src={account.image} alt={`${account.handle} Instagram profile`} />
+                  <img src={account.image} alt={`${account.handle} ${workCopy.social.profileAlt}`} />
                 </figure>
               ))}
             </div>
@@ -502,45 +429,35 @@ function SocialMediaCaseStudy({ project, language, onLanguageChange }: SocialMed
         </header>
 
         <section className="social-case-study__section social-case-study__section--intro">
-          <p>
-            Good social management starts with knowing who a page is for. Each account has its own subject, visual language,
-            and community, so the strategy is shaped around what that particular audience wants to follow and share.
-          </p>
-          <p>
-            Across these pages, we balance recognisable content formats with enough variety to keep the feeds alive, useful,
-            and true to their niche.
-          </p>
+          {workCopy.social.intro.map((text) => <p key={text}>{text}</p>)}
         </section>
 
         <section className="social-case-study__section social-case-study__section--accounts">
           <div className="social-case-study__section-heading">
-            <h2>Four communities, each with its own voice.</h2>
-            <p>The accounts are managed as distinct editorial spaces, not as copies of the same content plan.</p>
+            <h2>{workCopy.social.heading}</h2>
+            <p>{workCopy.social.headingIntro}</p>
           </div>
 
           <div className="social-case-study__account-list">
-            {SOCIAL_MEDIA_ACCOUNTS.map((account) => (
+            {SOCIAL_MEDIA_ACCOUNTS.map((account, index) => (
               <article key={account.handle} className="social-case-study__account">
-                <span>{account.focus}</span>
+                <span>{workCopy.social.accounts[index].focus}</span>
                 <h3>{account.handle}</h3>
-                <p>{account.description}</p>
+                <p>{workCopy.social.accounts[index].description}</p>
               </article>
             ))}
           </div>
         </section>
 
         <section className="social-case-study__section social-case-study__section--closing">
-          <h2>Built for relevance, not just reach.</h2>
-          <p>
-            The strongest pages feel native to the communities they serve. That means understanding the subject, respecting the
-            audience's taste, and publishing with a rhythm that gives people a reason to come back.
-          </p>
+          <h2>{workCopy.social.closingTitle}</h2>
+          <p>{workCopy.social.closing}</p>
         </section>
 
-        <nav className="case-study-footer" aria-label="Case study navigation">
+        <nav className="case-study-footer" aria-label={workCopy.navAria}>
           <a href="/our-work" className="case-study-nav case-study-nav--back">
             <ArrowLeft size={18} aria-hidden="true" />
-            Back to Our Work
+            {workCopy.backToWork}
           </a>
         </nav>
       </main>

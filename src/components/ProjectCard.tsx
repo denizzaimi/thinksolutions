@@ -1,15 +1,19 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import type { Project } from "../data/Work";
+import type { Language } from "../data/translations";
+import { workTranslations } from "../data/workTranslations";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
 type ProjectCardProps = {
   project: Project;
   viewProjectLabel: string;
+  language: Language;
 };
 
-export function ProjectCard({ project, viewProjectLabel }: ProjectCardProps) {
+export function ProjectCard({ project, viewProjectLabel, language }: ProjectCardProps) {
   const reducedMotion = useReducedMotion();
+  const projectCopy = workTranslations[language].projects[project.slug];
   const isSocialMediaProject = project.slug === "social-media-management";
   const isSkiRentForestProject = project.slug === "ski-rent-forest";
 
@@ -38,21 +42,15 @@ export function ProjectCard({ project, viewProjectLabel }: ProjectCardProps) {
         ) : project.thumbnail ? (
           <img
             src={project.thumbnail}
-            alt={
-              project.slug === "superstore-sales-dashboard"
-                ? "Superstore Dataset cover with sample order data in the background"
-                : project.slug === "ski-rent-forest"
-                  ? "Ski Rent Forest website hero"
-                  : `${project.name} logo`
-            }
+            alt={projectCopy.name}
           />
         ) : (
           <span className="project-card__initials" aria-hidden="true">TS</span>
         )}
       </div>
       <div className="project-card__body">
-        <h3>{project.name}</h3>
-        <p>{project.description}</p>
+        <h3>{projectCopy.name}</h3>
+        <p>{projectCopy.description}</p>
 
         <span className="project-card__link">
           {viewProjectLabel}
