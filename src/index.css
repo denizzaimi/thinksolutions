@@ -1457,12 +1457,14 @@ img {
 }
 
 .project-card__media--ski-rent-forest {
-  background: #eef8ff;
+  background: linear-gradient(145deg, #0a66c2 0%, #0798d8 100%);
 }
 
 .project-card__media--ski-rent-forest img {
   object-fit: contain;
-  padding: 42px;
+  padding: 18px;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) saturate(1.12);
 }
 
 .project-card__social-grid {
@@ -1534,6 +1536,34 @@ img {
   width: min(100%, 1280px);
   margin: 0 auto;
   padding-bottom: 80px;
+}
+
+.ski-rent-forest-case-study .case-study-hero {
+  padding: 58px 0 72px;
+  background: linear-gradient(135deg, #075aa7 0%, #0879ce 55%, #12a9dd 100%);
+}
+
+.ski-rent-forest-case-study .case-study-back-link,
+.ski-rent-forest-case-study .case-study-eyebrow,
+.ski-rent-forest-case-study .case-study-subtitle,
+.ski-rent-forest-case-study .case-study-description {
+  color: #ffffff;
+}
+
+.ski-rent-forest-case-study .case-study-description {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.ski-rent-forest-case-study .case-study-hero__visual {
+  background: #0a74c8;
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 24px 60px rgba(2, 48, 96, 0.28);
+}
+
+.ski-rent-forest-case-study .case-study-hero__visual img {
+  padding: 18px;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) saturate(1.12);
 }
 
 .case-study-hero {

@@ -24,7 +24,7 @@ export const projects: Project[] = [
     tagline: "A clear digital storefront for equipment rentals and ski lessons.",
     servicesProvided: ["Website Design", "Frontend Development", "API Integration", "Responsive Development"],
     technologies: ["HTML", "CSS", "JavaScript", "REST APIs", "Multilingual UI"],
-    thumbnail: "/ski-rent-forest-logo.png",
+    thumbnail: "/ski-rent-forest-skier.png",
     heroImage: "/ski-rent-forest-skier.png",
     images: ["/ski-rent-forest-skier.png", "/ski-rent-forest-logo.png"],
     url: "https://skirentforest.com",

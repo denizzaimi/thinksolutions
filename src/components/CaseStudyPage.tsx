@@ -225,7 +225,7 @@ function SkiRentForestCaseStudy({ project, language, onLanguageChange }: SkiRent
         }}
       />
 
-      <main className="case-study-page">
+      <main className="case-study-page ski-rent-forest-case-study">
         <header className="case-study-hero">
           <div className="case-study-hero__inner">
             <div className="case-study-hero__header-row">

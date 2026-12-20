@@ -38,7 +38,13 @@ export function ProjectCard({ project, viewProjectLabel }: ProjectCardProps) {
         ) : project.thumbnail ? (
           <img
             src={project.thumbnail}
-            alt={project.slug === "superstore-sales-dashboard" ? "Superstore Dataset cover with sample order data in the background" : `${project.name} logo`}
+            alt={
+              project.slug === "superstore-sales-dashboard"
+                ? "Superstore Dataset cover with sample order data in the background"
+                : project.slug === "ski-rent-forest"
+                  ? "Ski Rent Forest skier illustration"
+                  : `${project.name} logo`
+            }
           />
         ) : (
           <span className="project-card__initials" aria-hidden="true">TS</span>
