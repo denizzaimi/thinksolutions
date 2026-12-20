@@ -33,7 +33,11 @@ export function ProjectCard({ project, viewProjectLabel, language }: ProjectCard
             ? "project-card__media project-card__media--ski-rent-forest"
             : "project-card__media"
       }>
-        {isSocialMediaProject && project.images ? (
+        {isSkiRentForestProject ? (
+          <span className="project-card__ski-rent-forest-title">
+            {projectCopy.name}
+          </span>
+        ) : isSocialMediaProject && project.images ? (
           <div className="project-card__social-grid" aria-label="Managed social media accounts">
             {project.images.map((image, index) => (
               <img key={image} src={image} alt="" aria-hidden="true" style={{ objectPosition: `center ${index < 2 ? "18%" : "22%"}` }} />

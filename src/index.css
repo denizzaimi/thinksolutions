@@ -1460,10 +1460,13 @@ img {
   background: linear-gradient(145deg, #0a66c2 0%, #0798d8 100%);
 }
 
-.project-card__media--ski-rent-forest img {
-  object-fit: contain;
-  padding: 0;
-  filter: none;
+.project-card__ski-rent-forest-title {
+  max-width: 90%;
+  color: #ffffff;
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
 }
 
 .project-card__social-grid {
